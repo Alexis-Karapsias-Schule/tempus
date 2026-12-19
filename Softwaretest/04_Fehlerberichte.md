@@ -1,6 +1,6 @@
 ﻿# Fehlerberichte und Befunde
 
-Version aller Befunde: Tempus 1.1.0, Quellstand `009b57c` (Testsystem per Datei-Hash bestätigt). Schweregrad gemäss Testkonzept Kapitel 8. Status: *offen* = an Entwicklung gemeldet, noch keine Korrektur bereitgestellt.
+Version aller Befunde: Tempus 1.1.0, Quellstand `009b57c` (Testsystem per Datei-Hash bestätigt). Schweregrad gemäss Testkonzept Kapitel 8. Status: *offen* = mit Reproduktionsschritten dokumentiert und zur Weitergabe an das Entwicklungsteam bereit, noch keine Korrektur bereitgestellt.
 
 | ID | Titel | Risiko | Schweregrad | Status | Nachweis |
 |---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Version aller Befunde: Tempus 1.1.0, Quellstand `009b57c` (Testsystem per Datei-
 
 ## B-01 · HR kann das eigene Lohnblatt erstellen, ändern und wieder öffnen
 
-- **Schweregrad:** hoch (Umgehung des Vier-Augen-Prinzips bei Lohndaten; betrifft die HR-Konten, im Testsystem 2 Personen). Sofort gemeldet.
+- **Schweregrad:** hoch (Umgehung des Vier-Augen-Prinzips bei Lohndaten; betrifft die HR-Konten, im Testsystem 2 Personen). Am Tag der Feststellung (19.12.2026) als erster Befund dokumentiert, damit er dem Entwicklungsteam sofort weitergegeben werden kann.
 - **Anforderung:** Pflichtenheft «Wer darf welche Daten bearbeiten?»: Die Administration nutzt alle HR-Funktionen «einschliesslich der Bearbeitung eigener HR-Vorgänge»; F10: «Für eigene HR-Anträge entscheidet die Administration». Die Anwendung setzt dies für Anträge und Monatsabschluss um (403), aber nicht für das Lohnblatt. Annahme A2 im Testkonzept.
 - **Umgebung:** T2, Daten aus `Demodaten/tempus.sqlite3`, Konto `hr` (Elena Rossi, Rolle HR, ID 5). Im Testsystem am 19.12.2026 mit `Testlauf-Testsystem.ps1` (Lauf AT202612191918-c967, HR-Konto gemäss `konfiguration.testsystem.json`) bestätigt: gleiche Antworten 400 «Lohnmodell unbekannt.» bzw. 400 «Kein definitives Lohnblatt vorhanden.» statt 403, d. h. die Rechteprüfung wird auch dort passiert. Der gültige Entwurf (Schritt 2 mit Wert 204) wurde im Testsystem bewusst nicht ausgeführt, um keine Lohndaten anzulegen.
 - **Reproduktion:**

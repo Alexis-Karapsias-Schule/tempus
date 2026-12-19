@@ -38,7 +38,7 @@ Tempus erfüllt die Kernanforderungen der Zeiterfassung, der Monatsabrechnung un
 
 ## 5. Bewertung der Ausstiegskriterien
 
-Die Ausstiegskriterien aus Testkonzept Kapitel 8 sind **teilweise** erfüllt: Alle Testfälle der Prioritäten 1 bis 3 wurden lokal mindestens einmal ausgeführt und protokolliert, und der kritischste Befund ist gemeldet. Die Rollentests wurden lokal und im Testsystem für alle Rollen ausgeführt. Nicht erfüllt ist der Nachtest von B-01 und B-03, weil dafür noch keine Korrektur vorliegt.
+Die Ausstiegskriterien aus Testkonzept Kapitel 8 sind **teilweise** erfüllt: Alle Testfälle der Prioritäten 1 bis 3 wurden lokal mindestens einmal ausgeführt und protokolliert, und der kritischste Befund ist mit Reproduktion, Ursache und Korrekturvorschlag dokumentiert. Die Rollentests wurden lokal und im Testsystem für alle Rollen ausgeführt. Nicht erfüllt ist der Nachtest von B-01 und B-03, weil dafür noch keine Korrektur vorliegt.
 
 ## 6. Empfehlung
 
