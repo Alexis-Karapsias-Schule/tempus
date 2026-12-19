@@ -1,0 +1,20 @@
+﻿{
+  "name": "testsystem",
+  "beschreibung": "Bereitgestellte Testumgebung der Gruppe g08 (HTTPS mit vorgeschalteter Basic-Auth). Passwoerter nur ueber Umgebungsvariablen TEMPUS_PASSWORT, TEMPUS_BASIC_USER, TEMPUS_BASIC_PASSWORT.",
+  "baseUrl": "https://g08.ina3b.gbssg.ch",
+  "kontoanlageErlaubt": false,
+  "erweiterteSchreibtests": false,
+  "konten": {
+    "mitarbeit": "nora.keller",
+    "mitarbeit2": "luca.meier",
+    "projektleitung": "samira.frei",
+    "projektleitung2": "mara.vogel",
+    "entwicklungsleitung": "jonas.baumann",
+    "hr": "elena.rossi",
+    "administration": "andrea.schmid"
+  },
+  "lastBenutzer": 43,
+  "lastRunden": 5,
+  "lastKonten": ["martina.mueller2", "stefan.meier", "stefan.meier2", "chiara.bernasconi", "dario.huber", "aylin.yilmaz", "silvan.brunner", "lea.morel", "noemi.gasser", "david.kuenzler", "valentina.bianchi", "jan.widmer", "miriam.graf", "fabian.suter", "sara.haddad", "tim.albrecht", "olivia.zeller", "pascal.lehmann", "elif.demir", "simon.rueegg", "laura.fontana", "benjamin.ott", "amelie.dubois", "tobias.faessler", "linda.ackermann", "enzo.ricci", "melanie.egger", "levin.ammann", "selina.buechel", "adrian.moser", "nadine.wyss", "matteo.deluca", "jasmin.hofer", "lukas.steiner", "ana.petrovic", "celine.favre", "nico.wenger", "vanessa.roth", "manuel.ziegler", "eva.hartmann", "florian.baer", "rafael.costa", "martina.mueller"],
+  "lastSoll": { "loginP95": 3000, "lesenP95": 1000, "schreibenP95": 1500, "berichtP95": 3000, "max": 5000 }
+}

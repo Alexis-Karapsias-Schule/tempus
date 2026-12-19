@@ -1,0 +1,21 @@
+﻿{
+  "name": "lokal",
+  "beschreibung": "Lokale Instanz aus dem Quellstand mit Kopie von Demodaten/tempus.sqlite3 (siehe Start-LokaleTestinstanz.ps1).",
+  "baseUrl": "http://127.0.0.1:5184",
+  "demoPasswort": "Tempus-Demo26!",
+  "kontoanlageErlaubt": true,
+  "erweiterteSchreibtests": true,
+  "konten": {
+    "mitarbeit": "nora",
+    "mitarbeit2": "luca",
+    "projektleitung": "samira",
+    "projektleitung2": "mara",
+    "entwicklungsleitung": "jonas",
+    "hr": "hr",
+    "administration": "admin"
+  },
+  "lastBenutzer": 50,
+  "lastRunden": 5,
+  "lastKonten": ["team01", "team02", "team03", "team04", "team05", "team06", "team07", "team08", "team09", "team10", "team11", "team12", "team13", "team14", "team15", "team16", "team17", "team18", "team19", "team20", "team21", "team22", "team23", "team24", "team25", "team26", "team27", "team28", "team29", "team30", "team31", "team32", "team33", "team34", "team35", "team36", "team37", "team38", "team39", "team40", "team41", "team42", "team43", "nora", "luca", "samira", "mara", "jonas", "hr", "admin"],
+  "lastSoll": { "loginP95": 3000, "lesenP95": 1000, "schreibenP95": 1500, "berichtP95": 3000, "max": 5000 }
+}
