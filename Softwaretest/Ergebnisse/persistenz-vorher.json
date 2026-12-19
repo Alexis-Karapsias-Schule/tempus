@@ -1,0 +1,467 @@
+{
+ "login": "luca",
+ "zeit": "2026-12-19T18:22:01.285Z",
+ "hash": "5e55d2c4137f3a78",
+ "daten": {
+  "2026-10": {
+   "entries": [
+    {
+     "id": 41,
+     "day": "2026-10-01",
+     "fromMin": 480,
+     "toMin": 1025,
+     "pause": 45,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 42,
+     "day": "2026-10-05",
+     "fromMin": 480,
+     "toMin": 1015,
+     "pause": 45,
+     "projectId": 3,
+     "project": "Interne Weiterbildung",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 43,
+     "day": "2026-10-06",
+     "fromMin": 480,
+     "toMin": 1025,
+     "pause": 45,
+     "projectId": 1,
+     "project": "Kundenportal",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 44,
+     "day": "2026-10-08",
+     "fromMin": 480,
+     "toMin": 995,
+     "pause": 45,
+     "projectId": 3,
+     "project": "Interne Weiterbildung",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 45,
+     "day": "2026-10-12",
+     "fromMin": 480,
+     "toMin": 985,
+     "pause": 45,
+     "projectId": 1,
+     "project": "Kundenportal",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 46,
+     "day": "2026-10-13",
+     "fromMin": 480,
+     "toMin": 995,
+     "pause": 45,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 47,
+     "day": "2026-10-15",
+     "fromMin": 480,
+     "toMin": 1015,
+     "pause": 45,
+     "projectId": 1,
+     "project": "Kundenportal",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 48,
+     "day": "2026-10-19",
+     "fromMin": 480,
+     "toMin": 1005,
+     "pause": 45,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 49,
+     "day": "2026-10-20",
+     "fromMin": 480,
+     "toMin": 1015,
+     "pause": 45,
+     "projectId": 3,
+     "project": "Interne Weiterbildung",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 50,
+     "day": "2026-10-22",
+     "fromMin": 480,
+     "toMin": 985,
+     "pause": 45,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 51,
+     "day": "2026-10-26",
+     "fromMin": 480,
+     "toMin": 1025,
+     "pause": 45,
+     "projectId": 3,
+     "project": "Interne Weiterbildung",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 52,
+     "day": "2026-10-27",
+     "fromMin": 480,
+     "toMin": 985,
+     "pause": 45,
+     "projectId": 1,
+     "project": "Kundenportal",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 53,
+     "day": "2026-10-29",
+     "fromMin": 480,
+     "toMin": 1005,
+     "pause": 45,
+     "projectId": 3,
+     "project": "Interne Weiterbildung",
+     "note": "Demobuchung"
+    }
+   ],
+   "absences": [
+    {
+     "id": 1,
+     "owner": 2,
+     "von": "2099-12-28",
+     "bis": "2099-12-29",
+     "kind": "Ferien",
+     "status": "Zurückgezogen",
+     "note": "AT202612191814-7549-RR8"
+    },
+    {
+     "id": 6,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Unbezahlter Urlaub",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-07"
+    },
+    {
+     "id": 5,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Gleitzeitabbau",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-06"
+    },
+    {
+     "id": 4,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Krankheit",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-05"
+    },
+    {
+     "id": 3,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Ferien",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-04"
+    },
+    {
+     "id": 7,
+     "owner": 2,
+     "von": "2026-12-01",
+     "bis": "2026-12-01",
+     "kind": "Ferien",
+     "status": "Zurückgezogen",
+     "note": "AT202612191814-26aa-AB-AB8"
+    }
+   ],
+   "summary": {
+    "carry": 0,
+    "actual": 6250,
+    "target": 6240,
+    "credit": 0,
+    "planned": 6240,
+    "delta": 10,
+    "balance": 10
+   },
+   "closed": false
+  },
+  "2026-11": {
+   "entries": [
+    {
+     "id": 54,
+     "day": "2026-11-02",
+     "fromMin": 480,
+     "toMin": 995,
+     "pause": 45,
+     "projectId": 1,
+     "project": "Kundenportal",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 55,
+     "day": "2026-11-03",
+     "fromMin": 480,
+     "toMin": 1005,
+     "pause": 45,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 56,
+     "day": "2026-11-05",
+     "fromMin": 480,
+     "toMin": 1025,
+     "pause": 45,
+     "projectId": 1,
+     "project": "Kundenportal",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 57,
+     "day": "2026-11-09",
+     "fromMin": 480,
+     "toMin": 1015,
+     "pause": 45,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 58,
+     "day": "2026-11-10",
+     "fromMin": 480,
+     "toMin": 1025,
+     "pause": 45,
+     "projectId": 3,
+     "project": "Interne Weiterbildung",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 59,
+     "day": "2026-11-12",
+     "fromMin": 480,
+     "toMin": 995,
+     "pause": 45,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 60,
+     "day": "2026-11-16",
+     "fromMin": 480,
+     "toMin": 985,
+     "pause": 45,
+     "projectId": 3,
+     "project": "Interne Weiterbildung",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 61,
+     "day": "2026-11-17",
+     "fromMin": 480,
+     "toMin": 995,
+     "pause": 45,
+     "projectId": 1,
+     "project": "Kundenportal",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 62,
+     "day": "2026-11-19",
+     "fromMin": 480,
+     "toMin": 1015,
+     "pause": 45,
+     "projectId": 3,
+     "project": "Interne Weiterbildung",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 63,
+     "day": "2026-11-23",
+     "fromMin": 480,
+     "toMin": 1005,
+     "pause": 45,
+     "projectId": 1,
+     "project": "Kundenportal",
+     "note": "Demobuchung"
+    },
+    {
+     "id": 64,
+     "day": "2026-11-24",
+     "fromMin": 480,
+     "toMin": 1015,
+     "pause": 45,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": "Demobuchung"
+    }
+   ],
+   "absences": [
+    {
+     "id": 1,
+     "owner": 2,
+     "von": "2099-12-28",
+     "bis": "2099-12-29",
+     "kind": "Ferien",
+     "status": "Zurückgezogen",
+     "note": "AT202612191814-7549-RR8"
+    },
+    {
+     "id": 6,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Unbezahlter Urlaub",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-07"
+    },
+    {
+     "id": 5,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Gleitzeitabbau",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-06"
+    },
+    {
+     "id": 4,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Krankheit",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-05"
+    },
+    {
+     "id": 3,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Ferien",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-04"
+    },
+    {
+     "id": 7,
+     "owner": 2,
+     "von": "2026-12-01",
+     "bis": "2026-12-01",
+     "kind": "Ferien",
+     "status": "Zurückgezogen",
+     "note": "AT202612191814-26aa-AB-AB8"
+    }
+   ],
+   "summary": {
+    "carry": 10,
+    "actual": 5300,
+    "target": 6240,
+    "credit": 0,
+    "planned": 6240,
+    "delta": -940,
+    "balance": -930
+   },
+   "closed": false
+  },
+  "2026-12": {
+   "entries": [
+    {
+     "id": 1900,
+     "day": "2026-12-19",
+     "fromMin": 1160,
+     "toMin": 1161,
+     "pause": 0,
+     "projectId": 2,
+     "project": "Betrieb & Support",
+     "note": ""
+    }
+   ],
+   "absences": [
+    {
+     "id": 1,
+     "owner": 2,
+     "von": "2099-12-28",
+     "bis": "2099-12-29",
+     "kind": "Ferien",
+     "status": "Zurückgezogen",
+     "note": "AT202612191814-7549-RR8"
+    },
+    {
+     "id": 6,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Unbezahlter Urlaub",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-07"
+    },
+    {
+     "id": 5,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Gleitzeitabbau",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-06"
+    },
+    {
+     "id": 4,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Krankheit",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-05"
+    },
+    {
+     "id": 3,
+     "owner": 2,
+     "von": "2026-12-03",
+     "bis": "2026-12-03",
+     "kind": "Ferien",
+     "status": "Widerrufen",
+     "note": "AT202612191814-26aa-AB-AB-04"
+    },
+    {
+     "id": 7,
+     "owner": 2,
+     "von": "2026-12-01",
+     "bis": "2026-12-01",
+     "kind": "Ferien",
+     "status": "Zurückgezogen",
+     "note": "AT202612191814-26aa-AB-AB8"
+    }
+   ],
+   "summary": {
+    "carry": -930,
+    "actual": 1,
+    "target": 3840,
+    "credit": 0,
+    "planned": 6720,
+    "delta": -3839,
+    "balance": -4769
+   },
+   "closed": false
+  }
+ }
+}

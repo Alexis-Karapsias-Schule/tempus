@@ -1,0 +1,2552 @@
+{
+  "info": {
+    "lauf": "AT202612191918-c967",
+    "umgebung": "testsystem",
+    "baseUrl": "https://g08.ina3b.gbssg.ch",
+    "start": "2026-12-19T19:18:23.344Z",
+    "node": "v22.19.0",
+    "sha256_tempus.js": "fe03e9264b4702ee",
+    "sha256_tempus.css": "e19ac689c8c28ca9",
+    "sha256_index.html": "5fa03a6817e0fbdb",
+    "server": "Kestrel",
+    "serverDatum": "Sat, 19 Dec 2026 19:22:09 GMT",
+    "quellstandLokal": "009b57c",
+    "arbeitsverzeichnisSauber": false,
+    "ende": "2026-12-19T19:21:36.607Z"
+  },
+  "faelle": [
+    {
+      "id": "ZE-01",
+      "titel": "Arbeitszeit erfassen: 08:00–12:30, 30 min Pause ergibt 240 Minuten in Journal und Projektsumme",
+      "risiko": "R1",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "POST /api/entries Status",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Antwortzeit ≤ 1000 ms",
+          "ok": true,
+          "soll": "≤ 1000 ms",
+          "ist": "51 ms"
+        },
+        {
+          "beschreibung": "Buchung im Journal vorhanden",
+          "ok": true,
+          "soll": "vorhanden",
+          "ist": "#2104"
+        },
+        {
+          "beschreibung": "Journal: Nettominuten",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Tageszeile: Arbeit",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Projektsumme (Übersicht) +240",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Monatsarbeit +240",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Saldo +240",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Änderungsprotokoll enthält die Erfassung",
+          "ok": true,
+          "soll": "Eintrag «Arbeitszeit erfasst»",
+          "ist": "Arbeitszeit erfasst · 2026-12-01 08:00–12:30, 30 min Pause"
+        }
+      ],
+      "notizen": [
+        "Person nora.keller, Monat 2026-12, Tag 2026-12-01, Projekt Kundenportal"
+      ],
+      "start": "2026-12-19T19:18:27.920Z",
+      "dauerMs": 91
+    },
+    {
+      "id": "ZE-02",
+      "titel": "Mehrere Buchungen pro Tag, direkt anschliessend und mit Ende 24:00",
+      "risiko": "R1",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Anschlussbuchung 12:30–13:00 (Grenzfall: direkt folgend) Status",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Buchung bis 24:00 (Grenzfall) Status",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Anzahl Buchungen am Tag",
+          "ok": true,
+          "soll": "3",
+          "ist": "3"
+        },
+        {
+          "beschreibung": "Tagesarbeit 240+30+30",
+          "ok": true,
+          "soll": "300",
+          "ist": "300"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:18:28.013Z",
+      "dauerMs": 114
+    },
+    {
+      "id": "ZE-03",
+      "titel": "Arbeitszeit ändern (Zeit, Pause, Projekt) und neu berechnen",
+      "risiko": "R1",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "PUT Status",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Gleiche Buchungs-ID bleibt bestehen",
+          "ok": true,
+          "soll": "#2104",
+          "ist": "vorhanden"
+        },
+        {
+          "beschreibung": "Neuer Beginn",
+          "ok": true,
+          "soll": "450",
+          "ist": "450"
+        },
+        {
+          "beschreibung": "Neues Ende",
+          "ok": true,
+          "soll": "720",
+          "ist": "720"
+        },
+        {
+          "beschreibung": "Neue Pause",
+          "ok": true,
+          "soll": "15",
+          "ist": "15"
+        },
+        {
+          "beschreibung": "Neues Projekt",
+          "ok": true,
+          "soll": "2",
+          "ist": "2"
+        },
+        {
+          "beschreibung": "Nettominuten",
+          "ok": true,
+          "soll": "255",
+          "ist": "255"
+        },
+        {
+          "beschreibung": "Projekt A −240",
+          "ok": true,
+          "soll": "-240",
+          "ist": "-240"
+        },
+        {
+          "beschreibung": "Projekt B +255",
+          "ok": true,
+          "soll": "255",
+          "ist": "255"
+        },
+        {
+          "beschreibung": "Monatsarbeit +15",
+          "ok": true,
+          "soll": "15",
+          "ist": "15"
+        },
+        {
+          "beschreibung": "Änderungsprotokoll enthält Korrektur",
+          "ok": true,
+          "soll": "Eintrag «korrigiert»",
+          "ist": "Arbeitszeit korrigiert · 2026-12-01 07:30–12:00, 15 min Pause"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:18:28.128Z",
+      "dauerMs": 115
+    },
+    {
+      "id": "ZE-04",
+      "titel": "Korrekte Buchungen bleiben gespeichert (neue Sitzung, nach Fehleingabe)",
+      "risiko": "R1",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Fehlerhafte Korrektur wird abgewiesen",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Zweite, unabhängige Sitzung",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Buchungen und Summen in neuer Sitzung identisch",
+          "ok": true,
+          "soll": "identischer Datenstand",
+          "ist": "identisch"
+        },
+        {
+          "beschreibung": "Buchung nach Fehleingabe unverändert (Pause)",
+          "ok": true,
+          "soll": "15",
+          "ist": "15"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:18:28.244Z",
+      "dauerMs": 739
+    },
+    {
+      "id": "ZE-05",
+      "titel": "Eigene Buchungen löschen stellt Ausgangszustand wieder her",
+      "risiko": "R1",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Gelöschte Testbuchungen",
+          "ok": true,
+          "soll": "3",
+          "ist": "3"
+        },
+        {
+          "beschreibung": "Monatsarbeit wie vor dem Test",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Saldo wie vor dem Test",
+          "ok": true,
+          "soll": "-7580",
+          "ist": "-7580"
+        },
+        {
+          "beschreibung": "Löschung protokolliert",
+          "ok": true,
+          "soll": "Eintrag «gelöscht»",
+          "ist": "Arbeitszeit gelöscht · 2026-12-01, Buchung 2106"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:18:28.983Z",
+      "dauerMs": 195
+    },
+    {
+      "id": "ZE-06",
+      "titel": "Stempeluhr: starten, Doppelstart abweisen, verwerfen, starten/stoppen ergibt Buchung",
+      "risiko": "R1",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Start Status",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Status «läuft» (timer gesetzt)",
+          "ok": true,
+          "soll": "timer gesetzt",
+          "ist": "{\"day\":\"2026-12-19\",\"fromMin\":1222,\"projectId\":1,\"note\":\"AT202612191918-c967-ZE-uhr\"}"
+        },
+        {
+          "beschreibung": "Zweiter Start: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Zweiter Start: Meldung nennt «läuft bereits»",
+          "ok": true,
+          "soll": "enthält «läuft bereits»",
+          "ist": "Stempeluhr läuft bereits."
+        },
+        {
+          "beschreibung": "Verwerfen Status",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Nach Verwerfen keine Uhr",
+          "ok": true,
+          "soll": "null",
+          "ist": "null"
+        },
+        {
+          "beschreibung": "Verwerfen erzeugt keine Buchung",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Neustart Status",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Stoppen vor einer vollen Minute: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Stoppen vor einer vollen Minute: Meldung nennt «Minute»",
+          "ok": true,
+          "soll": "enthält «Minute»",
+          "ist": "Mindestens eine volle Zeitminute abwarten oder die Uhr verwerfen."
+        },
+        {
+          "beschreibung": "Stoppen Status",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Buchung aus Stempeluhr vorhanden",
+          "ok": true,
+          "soll": "vorhanden",
+          "ist": "2026-12-19 20:22–20:23"
+        },
+        {
+          "beschreibung": "Buchung beginnt bei gespeicherter Startzeit",
+          "ok": true,
+          "soll": "1222",
+          "ist": "1222"
+        },
+        {
+          "beschreibung": "Dauer ≥ 1 Minute",
+          "ok": true,
+          "soll": "≥ 1",
+          "ist": "1"
+        },
+        {
+          "beschreibung": "Uhr nach Stoppen gestoppt",
+          "ok": true,
+          "soll": "null",
+          "ist": "null"
+        },
+        {
+          "beschreibung": "Aufräumen: Stempelbuchung gelöscht",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        }
+      ],
+      "notizen": [
+        "Warte 61 Sekunden auf eine volle Minute …"
+      ],
+      "start": "2026-12-19T19:18:29.180Z",
+      "dauerMs": 61672
+    },
+    {
+      "id": "FE-01",
+      "titel": "Fehleingabe: Ende vor Beginn",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Ende»",
+          "ok": true,
+          "soll": "enthält «Ende»",
+          "ist": "Das Ende muss am selben Tag nach dem Beginn liegen."
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «nach dem Beginn»",
+          "ok": true,
+          "soll": "enthält «nach dem Beginn»",
+          "ist": "Das Ende muss am selben Tag nach dem Beginn liegen."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Das Ende muss am selben Tag nach dem Beginn liegen.»"
+      ],
+      "start": "2026-12-19T19:19:31.002Z",
+      "dauerMs": 119
+    },
+    {
+      "id": "FE-02",
+      "titel": "Fehleingabe: Pause so lang wie die Anwesenheit (Grenzwert)",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Pause»",
+          "ok": true,
+          "soll": "enthält «Pause»",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein."
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «kürzer»",
+          "ok": true,
+          "soll": "enthält «kürzer»",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Die Pause muss kürzer als die erfasste Zeit sein.»"
+      ],
+      "start": "2026-12-19T19:19:31.121Z",
+      "dauerMs": 110
+    },
+    {
+      "id": "FE-03",
+      "titel": "Fehleingabe: Negative Pause",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Pause»",
+          "ok": true,
+          "soll": "enthält «Pause»",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Die Pause muss kürzer als die erfasste Zeit sein.»"
+      ],
+      "start": "2026-12-19T19:19:31.233Z",
+      "dauerMs": 114
+    },
+    {
+      "id": "FE-04",
+      "titel": "Fehleingabe: Überschneidung mit gespeicherter Buchung",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «überschneidet»",
+          "ok": true,
+          "soll": "enthält «überschneidet»",
+          "ist": "Dieser Zeitraum überschneidet sich mit einer Buchung."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Dieser Zeitraum überschneidet sich mit einer Buchung.»"
+      ],
+      "start": "2026-12-19T19:19:31.348Z",
+      "dauerMs": 118
+    },
+    {
+      "id": "FE-05",
+      "titel": "Fehleingabe: Datum in der Zukunft (morgen)",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «ausserhalb»",
+          "ok": true,
+          "soll": "enthält «ausserhalb»",
+          "ist": "Arbeitstag liegt ausserhalb des zulässigen Zeitraums."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Arbeitstag liegt ausserhalb des zulässigen Zeitraums.»"
+      ],
+      "start": "2026-12-19T19:19:31.466Z",
+      "dauerMs": 111
+    },
+    {
+      "id": "FE-06",
+      "titel": "Fehleingabe: Datum vor dem Eintritt",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «ausserhalb»",
+          "ok": true,
+          "soll": "enthält «ausserhalb»",
+          "ist": "Arbeitstag liegt ausserhalb des zulässigen Zeitraums."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Arbeitstag liegt ausserhalb des zulässigen Zeitraums.»"
+      ],
+      "start": "2026-12-19T19:19:31.578Z",
+      "dauerMs": 121
+    },
+    {
+      "id": "FE-07",
+      "titel": "Fehleingabe: Ungültiges Kalenderdatum 30. Februar",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «gültiges Datum»",
+          "ok": true,
+          "soll": "enthält «gültiges Datum»",
+          "ist": "Bitte ein gültiges Datum zwischen 2000 und 2099 wählen."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Bitte ein gültiges Datum zwischen 2000 und 2099 wählen.»"
+      ],
+      "start": "2026-12-19T19:19:31.699Z",
+      "dauerMs": 122
+    },
+    {
+      "id": "FE-08",
+      "titel": "Fehleingabe: Jahr ausserhalb 2000–2099",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «2000»",
+          "ok": true,
+          "soll": "enthält «2000»",
+          "ist": "Bitte ein gültiges Datum zwischen 2000 und 2099 wählen."
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «2099»",
+          "ok": true,
+          "soll": "enthält «2099»",
+          "ist": "Bitte ein gültiges Datum zwischen 2000 und 2099 wählen."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Bitte ein gültiges Datum zwischen 2000 und 2099 wählen.»"
+      ],
+      "start": "2026-12-19T19:19:31.821Z",
+      "dauerMs": 116
+    },
+    {
+      "id": "FE-09",
+      "titel": "Fehleingabe: Zeitformat 25:00",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «HH:mm»",
+          "ok": true,
+          "soll": "enthält «HH:mm»",
+          "ist": "Zeit bitte als HH:mm eingeben."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Zeit bitte als HH:mm eingeben.»"
+      ],
+      "start": "2026-12-19T19:19:31.938Z",
+      "dauerMs": 112
+    },
+    {
+      "id": "FE-10",
+      "titel": "Fehleingabe: Notiz mit 301 Zeichen (Grenzwert +1)",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «300»",
+          "ok": true,
+          "soll": "enthält «300»",
+          "ist": "Text muss zwischen 0 und 300 Zeichen lang sein."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Text muss zwischen 0 und 300 Zeichen lang sein.»"
+      ],
+      "start": "2026-12-19T19:19:32.051Z",
+      "dauerMs": 122
+    },
+    {
+      "id": "FE-11",
+      "titel": "Fehleingabe: Unbekanntes Projekt",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Projekt»",
+          "ok": true,
+          "soll": "enthält «Projekt»",
+          "ist": "Projekt unbekannt."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Projekt unbekannt.»"
+      ],
+      "start": "2026-12-19T19:19:32.173Z",
+      "dauerMs": 122
+    },
+    {
+      "id": "FE-12",
+      "titel": "Fehleingabe: Pause als Text statt Zahl (Typfehler)",
+      "risiko": "R4",
+      "status": "NICHT BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Pause»",
+          "ok": false,
+          "soll": "enthält «Pause»",
+          "ist": "(leer)"
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «»"
+      ],
+      "start": "2026-12-19T19:19:32.295Z",
+      "dauerMs": 3677
+    },
+    {
+      "id": "FE-13",
+      "titel": "Fehleingabe: Korrektur mit zu langer Pause an gespeicherter Buchung",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Pause»",
+          "ok": true,
+          "soll": "enthält «Pause»",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Die Pause muss kürzer als die erfasste Zeit sein.»"
+      ],
+      "start": "2026-12-19T19:19:35.973Z",
+      "dauerMs": 130
+    },
+    {
+      "id": "FE-14",
+      "titel": "Fehleingabe: Abwesenheit mit umgekehrtem Zeitraum",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Zeitraum»",
+          "ok": true,
+          "soll": "enthält «Zeitraum»",
+          "ist": "Abwesenheitszeitraum ungültig."
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «ungültig»",
+          "ok": true,
+          "soll": "enthält «ungültig»",
+          "ist": "Abwesenheitszeitraum ungültig."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Abwesenheitszeitraum ungültig.»"
+      ],
+      "start": "2026-12-19T19:19:36.104Z",
+      "dauerMs": 116
+    },
+    {
+      "id": "FE-15",
+      "titel": "Fehleingabe: Unbekannte Abwesenheitsart",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Abwesenheitsart»",
+          "ok": true,
+          "soll": "enthält «Abwesenheitsart»",
+          "ist": "Abwesenheitsart unbekannt."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Abwesenheitsart unbekannt.»"
+      ],
+      "start": "2026-12-19T19:19:36.220Z",
+      "dauerMs": 233
+    },
+    {
+      "id": "FE-16",
+      "titel": "Fehleingabe: Leeres Datum (Pflichtfeld)",
+      "risiko": "R4",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Abweisung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Abweisung: Meldung nennt «Datum»",
+          "ok": true,
+          "soll": "enthält «Datum»",
+          "ist": "Bitte ein gültiges Datum zwischen 2000 und 2099 wählen."
+        },
+        {
+          "beschreibung": "Gespeicherte Daten vor/nach identisch (Buchungen, Summen, Abwesenheiten)",
+          "ok": true,
+          "soll": "identisch",
+          "ist": "identisch"
+        }
+      ],
+      "notizen": [
+        "Meldung: «Bitte ein gültiges Datum zwischen 2000 und 2099 wählen.»"
+      ],
+      "start": "2026-12-19T19:19:36.453Z",
+      "dauerMs": 307
+    },
+    {
+      "id": "RR-01",
+      "titel": "Testkonten sind den Geschäftsrollen zugeordnet",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "nora.keller hat Rolle",
+          "ok": true,
+          "soll": "Mitarbeit",
+          "ist": "Mitarbeit"
+        },
+        {
+          "beschreibung": "luca.meier hat Rolle",
+          "ok": true,
+          "soll": "Mitarbeit",
+          "ist": "Mitarbeit"
+        },
+        {
+          "beschreibung": "samira.frei hat Rolle",
+          "ok": true,
+          "soll": "Projektleitung",
+          "ist": "Projektleitung"
+        },
+        {
+          "beschreibung": "mara.vogel hat Rolle",
+          "ok": true,
+          "soll": "Projektleitung",
+          "ist": "Projektleitung"
+        },
+        {
+          "beschreibung": "jonas.baumann hat Rolle",
+          "ok": true,
+          "soll": "Entwicklungsleitung",
+          "ist": "Entwicklungsleitung"
+        },
+        {
+          "beschreibung": "elena.rossi hat Rolle",
+          "ok": true,
+          "soll": "HR",
+          "ist": "HR"
+        },
+        {
+          "beschreibung": "andrea.schmid hat Rolle",
+          "ok": true,
+          "soll": "Administration",
+          "ist": "Administration"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:37.082Z",
+      "dauerMs": 6996
+    },
+    {
+      "id": "RR-02",
+      "titel": "Jede Rolle liest das eigene Zeitkonto",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "mitarbeit: GET /api/state",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "mitarbeit: angezeigte Person = angemeldete Person",
+          "ok": true,
+          "soll": "1",
+          "ist": "1"
+        },
+        {
+          "beschreibung": "mitarbeit2: GET /api/state",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "mitarbeit2: angezeigte Person = angemeldete Person",
+          "ok": true,
+          "soll": "2",
+          "ist": "2"
+        },
+        {
+          "beschreibung": "projektleitung: GET /api/state",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "projektleitung: angezeigte Person = angemeldete Person",
+          "ok": true,
+          "soll": "3",
+          "ist": "3"
+        },
+        {
+          "beschreibung": "projektleitung2: GET /api/state",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "projektleitung2: angezeigte Person = angemeldete Person",
+          "ok": true,
+          "soll": "6",
+          "ist": "6"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: GET /api/state",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: angezeigte Person = angemeldete Person",
+          "ok": true,
+          "soll": "7",
+          "ist": "7"
+        },
+        {
+          "beschreibung": "hr: GET /api/state",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "hr: angezeigte Person = angemeldete Person",
+          "ok": true,
+          "soll": "5",
+          "ist": "5"
+        },
+        {
+          "beschreibung": "administration: GET /api/state",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "administration: angezeigte Person = angemeldete Person",
+          "ok": true,
+          "soll": "4",
+          "ist": "4"
+        },
+        {
+          "beschreibung": "Mitarbeit sieht in der Personenauswahl nur sich selbst",
+          "ok": true,
+          "soll": "1",
+          "ist": "1"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:44.080Z",
+      "dauerMs": 2218
+    },
+    {
+      "id": "RR-03",
+      "titel": "Fremdes Personenjournal: nur HR und Administration",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "mitarbeit liest Journal von luca.meier",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung liest Journal von luca.meier",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung liest Journal von luca.meier",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "hr liest Journal von luca.meier",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "hr: richtige Person geliefert",
+          "ok": true,
+          "soll": "2",
+          "ist": "2"
+        },
+        {
+          "beschreibung": "administration liest Journal von luca.meier",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "administration: richtige Person geliefert",
+          "ok": true,
+          "soll": "2",
+          "ist": "2"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:46.298Z",
+      "dauerMs": 223
+    },
+    {
+      "id": "RR-04",
+      "titel": "Projektstunden: Projektleitung nur zugewiesene, Entwicklungsleitung/Admin alle Projekte",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "mitarbeit: GET project-report",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "hr: GET project-report",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: GET project-report",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "projektleitung: sichtbare Projekte = zugewiesene Projekte",
+          "ok": true,
+          "soll": "1",
+          "ist": "1"
+        },
+        {
+          "beschreibung": "projektleitung: Gesamtsumme = Summe der sichtbaren Projekte",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "projektleitung: Beteiligte enthalten nur id, name, minuten (keine Absenzgründe/Löhne)",
+          "ok": true,
+          "soll": "",
+          "ist": ""
+        },
+        {
+          "beschreibung": "projektleitung2: GET project-report",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "projektleitung2: sichtbare Projekte = zugewiesene Projekte",
+          "ok": true,
+          "soll": "2",
+          "ist": "2"
+        },
+        {
+          "beschreibung": "projektleitung2: Gesamtsumme = Summe der sichtbaren Projekte",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "projektleitung2: Beteiligte enthalten nur id, name, minuten (keine Absenzgründe/Löhne)",
+          "ok": true,
+          "soll": "",
+          "ist": ""
+        },
+        {
+          "beschreibung": "entwicklungsleitung: GET project-report",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: alle Projekte sichtbar (auch ohne Buchungen)",
+          "ok": true,
+          "soll": "3",
+          "ist": "3"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: Gesamtsumme = Summe aller Projekte",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "administration: GET project-report",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "administration: alle Projekte sichtbar (auch ohne Buchungen)",
+          "ok": true,
+          "soll": "3",
+          "ist": "3"
+        },
+        {
+          "beschreibung": "administration: Gesamtsumme = Summe aller Projekte",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:46.521Z",
+      "dauerMs": 239
+    },
+    {
+      "id": "RR-05",
+      "titel": "HR-Stundenliste und Lohnblätter: nur HR und Administration",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "mitarbeit: GET /api/hr/hours",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "mitarbeit: GET fremdes Lohnblatt",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "mitarbeit: PUT fremdes Lohnblatt",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: GET /api/hr/hours",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: GET fremdes Lohnblatt",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: PUT fremdes Lohnblatt",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: GET /api/hr/hours",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: GET fremdes Lohnblatt",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: PUT fremdes Lohnblatt",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "hr: GET /api/hr/hours",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "hr: Stundenliste enthält luca.meier",
+          "ok": true,
+          "soll": "enthalten",
+          "ist": "50 Zeilen"
+        },
+        {
+          "beschreibung": "hr: GET fremdes Lohnblatt",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "administration: GET /api/hr/hours",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        },
+        {
+          "beschreibung": "administration: Stundenliste enthält luca.meier",
+          "ok": true,
+          "soll": "enthalten",
+          "ist": "50 Zeilen"
+        },
+        {
+          "beschreibung": "administration: GET fremdes Lohnblatt",
+          "ok": true,
+          "soll": "200",
+          "ist": "200"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:46.761Z",
+      "dauerMs": 687
+    },
+    {
+      "id": "RR-06",
+      "titel": "Fremde Buchungen können weder geändert noch gelöscht werden",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Eigentümerin bucht",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "mitarbeit: PUT fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "mitarbeit: DELETE fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "projektleitung: PUT fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "projektleitung: DELETE fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "entwicklungsleitung: PUT fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "entwicklungsleitung: DELETE fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "hr: PUT fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "hr: DELETE fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "administration: PUT fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "administration: DELETE fremde Buchung abgewiesen",
+          "ok": true,
+          "soll": "403 oder 400",
+          "ist": "400 Buchung nicht gefunden."
+        },
+        {
+          "beschreibung": "Buchung der Eigentümerin unverändert",
+          "ok": true,
+          "soll": "{\"id\":2109,\"day\":\"2026-12-01\",\"fromMin\":360,\"toMin\":420,\"pause\":0,\"projectId\":1,\"project\":\"Kundenportal\",\"note\":\"AT202612191918-c967-RR6\"}",
+          "ist": "{\"id\":2109,\"day\":\"2026-12-01\",\"fromMin\":360,\"toMin\":420,\"pause\":0,\"projectId\":1,\"project\":\"Kundenportal\",\"note\":\"AT202612191918-c967-RR6\"}"
+        },
+        {
+          "beschreibung": "Aufräumen",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:47.448Z",
+      "dauerMs": 534
+    },
+    {
+      "id": "RR-07",
+      "titel": "Verwaltungsfunktionen (Konten, Pensen, Projekte, Leitung) nur für Administration",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "mitarbeit: POST /api/people",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: POST /api/people",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: POST /api/people",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "hr: POST /api/people",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "administration: POST /api/people (berechtigt, Validierung greift)",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "mitarbeit: POST /api/projects",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: POST /api/projects",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: POST /api/projects",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "hr: POST /api/projects",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "administration: POST /api/projects (berechtigt, Validierung greift)",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "mitarbeit: PUT /api/projects/{id}/lead",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: PUT /api/projects/{id}/lead",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: PUT /api/projects/{id}/lead",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "hr: PUT /api/projects/{id}/lead",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "administration: PUT /api/projects/{id}/lead (berechtigt, Validierung greift)",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "mitarbeit: POST /api/people/{id}/plan",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: POST /api/people/{id}/plan",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: POST /api/people/{id}/plan",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "hr: POST /api/people/{id}/plan",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "administration: POST /api/people/{id}/plan (berechtigt, Validierung greift)",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Keine Konten angelegt",
+          "ok": true,
+          "soll": "50",
+          "ist": "50"
+        },
+        {
+          "beschreibung": "Keine Projekte angelegt/Leitungen unverändert",
+          "ok": true,
+          "soll": "[{\"id\":2,\"name\":\"Betrieb & Support\",\"leadId\":6},{\"id\":3,\"name\":\"Interne Weiterbildung\",\"leadId\":8},{\"id\":1,\"name\":\"Kundenportal\",\"leadId\":3}]",
+          "ist": "[{\"id\":2,\"name\":\"Betrieb & Support\",\"leadId\":6},{\"id\":3,\"name\":\"Interne Weiterbildung\",\"leadId\":8},{\"id\":1,\"name\":\"Kundenportal\",\"leadId\":3}]"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:47.982Z",
+      "dauerMs": 753
+    },
+    {
+      "id": "RR-08",
+      "titel": "Abwesenheitsanträge: nur HR/Administration entscheiden, Person zieht eigenen Antrag zurück",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "mitarbeit: Antrag bewilligen",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "mitarbeit: fremden Antrag zurückziehen",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: Antrag bewilligen",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "projektleitung: fremden Antrag zurückziehen",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: Antrag bewilligen",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "entwicklungsleitung: fremden Antrag zurückziehen",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "hr: unzulässiger Statuswechsel (berechtigt, fachlich abgewiesen): HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "hr: unzulässiger Statuswechsel (berechtigt, fachlich abgewiesen): Meldung nennt «Statuswechsel»",
+          "ok": true,
+          "soll": "enthält «Statuswechsel»",
+          "ist": "Dieser Statuswechsel ist nicht möglich."
+        },
+        {
+          "beschreibung": "administration: unzulässiger Statuswechsel (berechtigt, fachlich abgewiesen): HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "administration: unzulässiger Statuswechsel (berechtigt, fachlich abgewiesen): Meldung nennt «Statuswechsel»",
+          "ok": true,
+          "soll": "enthält «Statuswechsel»",
+          "ist": "Dieser Statuswechsel ist nicht möglich."
+        },
+        {
+          "beschreibung": "Status weiterhin «Beantragt»",
+          "ok": true,
+          "soll": "Beantragt",
+          "ist": "Beantragt"
+        },
+        {
+          "beschreibung": "Antragstellerin zieht zurück",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Status «Zurückgezogen»",
+          "ok": true,
+          "soll": "Zurückgezogen",
+          "ist": "Zurückgezogen"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:48.735Z",
+      "dauerMs": 462
+    },
+    {
+      "id": "RR-09",
+      "titel": "HR bearbeitet keine eigenen HR-Vorgänge (Antrag, Monatsabschluss, Lohnblatt)",
+      "risiko": "R3",
+      "status": "NICHT BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "HR beantragt eigene Abwesenheit",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "HR bewilligt eigenen Antrag",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "Administration ist für HR-Antrag berechtigt (fachliche Abweisung 400 statt 403)",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "HR zieht eigenen Antrag zurück",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "HR schliesst eigenen Monat ab",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "HR bearbeitet eigenes Lohnblatt → 403 erwartet (Pflichtenheft: eigene HR-Vorgänge durch Administration)",
+          "ok": false,
+          "soll": "403",
+          "ist": "400 Lohnmodell unbekannt."
+        },
+        {
+          "beschreibung": "HR öffnet eigenes Lohnblatt wieder → 403 erwartet",
+          "ok": false,
+          "soll": "403",
+          "ist": "400 Kein definitives Lohnblatt vorhanden."
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:49.198Z",
+      "dauerMs": 326
+    },
+    {
+      "id": "RR-10",
+      "titel": "Ohne Anmeldung kein Zugriff",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "GET /api/state",
+          "ok": true,
+          "soll": "401",
+          "ist": "401"
+        },
+        {
+          "beschreibung": "GET /api/hr/hours?month=2026-11",
+          "ok": true,
+          "soll": "401",
+          "ist": "401"
+        },
+        {
+          "beschreibung": "GET /api/project-report?month=2026-11",
+          "ok": true,
+          "soll": "401",
+          "ist": "401"
+        },
+        {
+          "beschreibung": "POST /api/entries",
+          "ok": true,
+          "soll": "401",
+          "ist": "401"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:49.526Z",
+      "dauerMs": 134
+    },
+    {
+      "id": "SI-01",
+      "titel": "Sitzungs-Cookie: HttpOnly, SameSite=Strict (bei HTTPS Secure)",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "HttpOnly",
+          "ok": true,
+          "soll": "gesetzt",
+          "ist": "gesetzt"
+        },
+        {
+          "beschreibung": "SameSite=Strict",
+          "ok": true,
+          "soll": "gesetzt",
+          "ist": "gesetzt"
+        },
+        {
+          "beschreibung": "Max-Age 12 h",
+          "ok": true,
+          "soll": "Max-Age=43200",
+          "ist": "max-age=43200"
+        },
+        {
+          "beschreibung": "Secure (Zugriff über HTTPS)",
+          "ok": true,
+          "soll": "gesetzt",
+          "ist": "gesetzt"
+        },
+        {
+          "beschreibung": "Nach Abmelden kein Zugriff",
+          "ok": true,
+          "soll": "401",
+          "ist": "401"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:49.661Z",
+      "dauerMs": 604
+    },
+    {
+      "id": "SI-02",
+      "titel": "Schreibzugriffe nur mit X-Tempus-Kopfzeile und gleicher Herkunft",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Ohne Kopfzeile X-Tempus",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "Mit fremder Herkunft (Origin)",
+          "ok": true,
+          "soll": "403",
+          "ist": "403"
+        },
+        {
+          "beschreibung": "Keine Buchung entstanden",
+          "ok": true,
+          "soll": "keine",
+          "ist": "keine"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:50.266Z",
+      "dauerMs": 224
+    },
+    {
+      "id": "SI-03",
+      "titel": "Sicherheitskopfzeilen: kein Browsercache für API, Einbettung gesperrt",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Cache-Control",
+          "ok": true,
+          "soll": "no-store",
+          "ist": "no-store"
+        },
+        {
+          "beschreibung": "X-Content-Type-Options",
+          "ok": true,
+          "soll": "nosniff",
+          "ist": "nosniff"
+        },
+        {
+          "beschreibung": "CSP frame-ancestors 'none'",
+          "ok": true,
+          "soll": "frame-ancestors 'none'",
+          "ist": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:50.491Z",
+      "dauerMs": 39
+    },
+    {
+      "id": "SI-04",
+      "titel": "Anmeldebegrenzung nach 10 Fehlversuchen (ohne bestehendes Konto)",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Versuche 1–10 → 401",
+          "ok": true,
+          "soll": "true",
+          "ist": "true"
+        },
+        {
+          "beschreibung": "11. Versuch: HTTP-Status",
+          "ok": true,
+          "soll": "429",
+          "ist": "429"
+        },
+        {
+          "beschreibung": "11. Versuch: Meldung nennt «Anmeldeversuche»",
+          "ok": true,
+          "soll": "enthält «Anmeldeversuche»",
+          "ist": "Zu viele Anmeldeversuche. In zwei Minuten erneut versuchen."
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:50.530Z",
+      "dauerMs": 404
+    },
+    {
+      "id": "SI-05",
+      "titel": "Falsches Passwort: verständliche Meldung ohne Hinweis auf existierende Logins",
+      "risiko": "R3",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Bestehender Login, falsches Passwort: HTTP-Status",
+          "ok": true,
+          "soll": "401",
+          "ist": "401"
+        },
+        {
+          "beschreibung": "Bestehender Login, falsches Passwort: Meldung nennt «Login oder Passwort»",
+          "ok": true,
+          "soll": "enthält «Login oder Passwort»",
+          "ist": "Login oder Passwort stimmt nicht."
+        },
+        {
+          "beschreibung": "Gleiche Meldung für unbekannten Login",
+          "ok": true,
+          "soll": "Login oder Passwort stimmt nicht.",
+          "ist": "Login oder Passwort stimmt nicht."
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:50.935Z",
+      "dauerMs": 590
+    },
+    {
+      "id": "AB-01",
+      "titel": "Teilzeit: Soll, Gutschrift, Monatsdifferenz und Saldo stimmen mit Nachrechnung überein",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Soll bis Stichtag (nachgerechnet aus Wochenplan)",
+          "ok": true,
+          "soll": "4032",
+          "ist": "4032"
+        },
+        {
+          "beschreibung": "Bezahlte Gutschrift (nachgerechnet)",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Monatsvorschau Soll ganzer Monat",
+          "ok": true,
+          "soll": "6624",
+          "ist": "6624"
+        },
+        {
+          "beschreibung": "Arbeitszeit = Summe Nettominuten der Buchungen",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Monatsdifferenz = Arbeit + Gutschrift − Soll",
+          "ok": true,
+          "soll": "-4032",
+          "ist": "-4032"
+        },
+        {
+          "beschreibung": "Endsaldo = Vortrag + Monatsdifferenz",
+          "ok": true,
+          "soll": "-4598",
+          "ist": "-4598"
+        },
+        {
+          "beschreibung": "Vortrag 2026-12 = Endsaldo 2026-11",
+          "ok": true,
+          "soll": "-566",
+          "ist": "-566"
+        },
+        {
+          "beschreibung": "HR-Stundenliste zeigt denselben Saldo wie das persönliche Zeitkonto",
+          "ok": true,
+          "soll": "-4598",
+          "ist": "-4598"
+        }
+      ],
+      "notizen": [
+        "Person luca.meier, Wochenplan 288,288,288,288,288,0,0 (60 %), Monat 2026-12"
+      ],
+      "start": "2026-12-19T19:19:51.600Z",
+      "dauerMs": 306
+    },
+    {
+      "id": "AB-02",
+      "titel": "Projektsumme und Monatstotal nach Erfassung und Korrektur",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Erfassung 08:00–12:30/30 auf Projekt A",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Monatstotal +240",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Projekt A Summe +240 (Entwicklungsleitung)",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Projekt A Beitrag der Person +240",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Gesamtsumme aller Projekte +240",
+          "ok": true,
+          "soll": "240",
+          "ist": "240"
+        },
+        {
+          "beschreibung": "Korrektur auf 08:00–11:00 ohne Pause",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Monatstotal nach Korrektur +180",
+          "ok": true,
+          "soll": "180",
+          "ist": "180"
+        },
+        {
+          "beschreibung": "Projekt A nach Korrektur +180",
+          "ok": true,
+          "soll": "180",
+          "ist": "180"
+        },
+        {
+          "beschreibung": "Saldo nach Korrektur +180",
+          "ok": true,
+          "soll": "180",
+          "ist": "180"
+        },
+        {
+          "beschreibung": "Korrektur Projektwechsel A → B",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Projekt A wieder auf Ausgangswert",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Projekt B +180",
+          "ok": true,
+          "soll": "180",
+          "ist": "180"
+        },
+        {
+          "beschreibung": "Gesamtsumme +180 (unverändert durch Projektwechsel)",
+          "ok": true,
+          "soll": "180",
+          "ist": "180"
+        },
+        {
+          "beschreibung": "Monatstotal unverändert +180",
+          "ok": true,
+          "soll": "180",
+          "ist": "180"
+        },
+        {
+          "beschreibung": "HR-Stundenliste Arbeit = persönliches Monatstotal",
+          "ok": true,
+          "soll": "180",
+          "ist": "180"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:51.907Z",
+      "dauerMs": 659
+    },
+    {
+      "id": "AB-03",
+      "titel": "Teilzeit: Arbeit an planfreiem Tag erhöht den Gleitzeitsaldo",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Buchung 08:00–10:00 an planfreiem Tag 2026-12-05",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Soll des Tages",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Tagesdifferenz +120",
+          "ok": true,
+          "soll": "120",
+          "ist": "120"
+        },
+        {
+          "beschreibung": "Saldo +120",
+          "ok": true,
+          "soll": "120",
+          "ist": "120"
+        },
+        {
+          "beschreibung": "Soll unverändert",
+          "ok": true,
+          "soll": "4032",
+          "ist": "4032"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:52.567Z",
+      "dauerMs": 118
+    },
+    {
+      "id": "AB-04",
+      "titel": "Monatsabrechnung mit Ferien: Gutschrift = Tagesplan, Differenz 0",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Antrag gestellt",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Beantragte (nicht bewilligte) Abwesenheit verändert den Saldo nicht",
+          "ok": true,
+          "soll": "-4298",
+          "ist": "-4298"
+        },
+        {
+          "beschreibung": "HR bewilligt",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Tageszeile Art",
+          "ok": true,
+          "soll": "Ferien",
+          "ist": "Ferien"
+        },
+        {
+          "beschreibung": "Tages-Soll",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "Tages-Gutschrift",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "Tagesdifferenz",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Saldoveränderung",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "HR widerruft (Aufräumen)",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Nach Widerruf Saldo wie vorher",
+          "ok": true,
+          "soll": "-4298",
+          "ist": "-4298"
+        }
+      ],
+      "notizen": [
+        "Tag 2026-12-02, Tagesplan 288 min, Art Ferien"
+      ],
+      "start": "2026-12-19T19:19:52.686Z",
+      "dauerMs": 273
+    },
+    {
+      "id": "AB-05",
+      "titel": "Monatsabrechnung mit Krankheit: Gutschrift = Tagesplan",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Antrag gestellt",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Beantragte (nicht bewilligte) Abwesenheit verändert den Saldo nicht",
+          "ok": true,
+          "soll": "-4298",
+          "ist": "-4298"
+        },
+        {
+          "beschreibung": "HR bewilligt",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Tageszeile Art",
+          "ok": true,
+          "soll": "Krankheit",
+          "ist": "Krankheit"
+        },
+        {
+          "beschreibung": "Tages-Soll",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "Tages-Gutschrift",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "Tagesdifferenz",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Saldoveränderung",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "HR widerruft (Aufräumen)",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Nach Widerruf Saldo wie vorher",
+          "ok": true,
+          "soll": "-4298",
+          "ist": "-4298"
+        }
+      ],
+      "notizen": [
+        "Tag 2026-12-02, Tagesplan 288 min, Art Krankheit"
+      ],
+      "start": "2026-12-19T19:19:52.959Z",
+      "dauerMs": 292
+    },
+    {
+      "id": "AB-06",
+      "titel": "Gleitzeitabbau: Soll bleibt, keine Gutschrift (Differenz −Tagesplan)",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Antrag gestellt",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Beantragte (nicht bewilligte) Abwesenheit verändert den Saldo nicht",
+          "ok": true,
+          "soll": "-4298",
+          "ist": "-4298"
+        },
+        {
+          "beschreibung": "HR bewilligt",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Tageszeile Art",
+          "ok": true,
+          "soll": "Gleitzeitabbau",
+          "ist": "Gleitzeitabbau"
+        },
+        {
+          "beschreibung": "Tages-Soll",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "Tages-Gutschrift",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Tagesdifferenz",
+          "ok": true,
+          "soll": "-288",
+          "ist": "-288"
+        },
+        {
+          "beschreibung": "Saldoveränderung",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "HR widerruft (Aufräumen)",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Nach Widerruf Saldo wie vorher",
+          "ok": true,
+          "soll": "-4298",
+          "ist": "-4298"
+        }
+      ],
+      "notizen": [
+        "Tag 2026-12-02, Tagesplan 288 min, Art Gleitzeitabbau"
+      ],
+      "start": "2026-12-19T19:19:53.252Z",
+      "dauerMs": 2769
+    },
+    {
+      "id": "AB-07",
+      "titel": "Unbezahlter Urlaub: Soll 0, unbezahlte Stunden in HR-Liste",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Antrag gestellt",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Beantragte (nicht bewilligte) Abwesenheit verändert den Saldo nicht",
+          "ok": true,
+          "soll": "-4298",
+          "ist": "-4298"
+        },
+        {
+          "beschreibung": "HR bewilligt",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Tageszeile Art",
+          "ok": true,
+          "soll": "Unbezahlter Urlaub",
+          "ist": "Unbezahlter Urlaub"
+        },
+        {
+          "beschreibung": "Tages-Soll",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Tages-Gutschrift",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Tagesdifferenz",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Saldoveränderung",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "HR-Stundenliste: unbezahlte Minuten",
+          "ok": true,
+          "soll": "288",
+          "ist": "288"
+        },
+        {
+          "beschreibung": "HR widerruft (Aufräumen)",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Nach Widerruf Saldo wie vorher",
+          "ok": true,
+          "soll": "-4298",
+          "ist": "-4298"
+        }
+      ],
+      "notizen": [
+        "Tag 2026-12-02, Tagesplan 288 min, Art Unbezahlter Urlaub"
+      ],
+      "start": "2026-12-19T19:19:56.022Z",
+      "dauerMs": 479
+    },
+    {
+      "id": "AB-08",
+      "titel": "Bewilligung bei bestehender Arbeitsbuchung im Zeitraum wird verhindert",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Antrag auf gebuchten Tag",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        },
+        {
+          "beschreibung": "Bewilligung: HTTP-Status",
+          "ok": true,
+          "soll": "400",
+          "ist": "400"
+        },
+        {
+          "beschreibung": "Bewilligung: Meldung nennt «Arbeitsbuchungen»",
+          "ok": true,
+          "soll": "enthält «Arbeitsbuchungen»",
+          "ist": "Im Zeitraum bestehen Arbeitsbuchungen. Zuerst durch die betreffende Person klären lassen."
+        },
+        {
+          "beschreibung": "Antrag zurückziehen (Aufräumen)",
+          "ok": true,
+          "soll": "204",
+          "ist": "204"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:56.501Z",
+      "dauerMs": 143
+    },
+    {
+      "id": "AB-09",
+      "titel": "Aufräumen: Ausgangszustand der Abrechnung wiederhergestellt",
+      "risiko": "R2",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Saldo wie vor dem Test",
+          "ok": true,
+          "soll": "-4598",
+          "ist": "-4598"
+        },
+        {
+          "beschreibung": "Gesamtsumme Projekte wie vor dem Test",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:19:56.645Z",
+      "dauerMs": 206
+    },
+    {
+      "id": "LP-01",
+      "titel": "43 Personen melden sich gleichzeitig an und buchen je 5× parallel (Lesen/Schreiben/Kontrolle)",
+      "risiko": "R5",
+      "status": "NICHT BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Alle Anmeldungen erfolgreich",
+          "ok": false,
+          "soll": "43",
+          "ist": "41"
+        },
+        {
+          "beschreibung": "Anmeldung p95 ≤ 3000 ms",
+          "ok": false,
+          "soll": "≤ 3000",
+          "ist": "23023"
+        },
+        {
+          "beschreibung": "Lesen p95 ≤ 1000 ms",
+          "ok": false,
+          "soll": "≤ 1000",
+          "ist": "10105"
+        },
+        {
+          "beschreibung": "Schreiben p95 ≤ 1500 ms",
+          "ok": true,
+          "soll": "≤ 1500",
+          "ist": "1491"
+        },
+        {
+          "beschreibung": "Auswertungen (HR-Liste, Projektbericht) p95 ≤ 3000 ms",
+          "ok": true,
+          "soll": "≤ 3000",
+          "ist": "2227"
+        },
+        {
+          "beschreibung": "Keine Einzelanfrage über 5000 ms",
+          "ok": false,
+          "soll": "≤ 5000",
+          "ist": "24132"
+        },
+        {
+          "beschreibung": "Fehler/Abbrüche (Status ≠ 2xx, Netzwerkfehler, fehlende Buchungen)",
+          "ok": false,
+          "soll": "0",
+          "ist": "19"
+        },
+        {
+          "beschreibung": "Kein Datenverlust: alle bestätigten Buchungen gespeichert",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Gespeicherte Lastbuchungen gesamt",
+          "ok": true,
+          "soll": "205",
+          "ist": "205"
+        }
+      ],
+      "notizen": [
+        "Testtag 2026-12-18, Zeitfenster 00:00–01:15, Monat 2026-12",
+        "login: n=43, Median 14436 ms, p95 23023 ms, max 24132 ms",
+        "lesen: n=410, Median 201 ms, p95 10105 ms, max 13483 ms",
+        "schreiben: n=205, Median 125 ms, p95 1491 ms, max 7143 ms",
+        "bericht: n=10, Median 270 ms, p95 2227 ms, max 2227 ms",
+        "Gesamtdauer Lastphase 43478 ms, 14 Anfragen/s",
+        "Fehler: Login rafael.costa: 0 | Login martina.mueller: 0 | florian.baer lesen 0 | manuel.ziegler lesen 0 | nico.wenger lesen 0 | celine.favre lesen 0 | tobias.faessler lesen 0 | linda.ackermann lesen 0 | enzo.ricci lesen 0 | levin.ammann lesen 0 | selina.buechel lesen 0 | amelie.dubois lesen 0 | simon.rueegg lesen 0 | adrian.moser lesen 0 | nadine.wyss lesen 0"
+      ],
+      "start": "2026-12-19T19:19:56.852Z",
+      "dauerMs": 76329
+    },
+    {
+      "id": "LP-02",
+      "titel": "Zeitgleiche überlappende Buchungen derselben Person: höchstens eine bleibt bestehen",
+      "risiko": "R5",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Genau eine Anfrage erfolgreich",
+          "ok": true,
+          "soll": "1",
+          "ist": "1"
+        },
+        {
+          "beschreibung": "Übrige mit Meldung «überschneidet» abgewiesen",
+          "ok": true,
+          "soll": "9",
+          "ist": "9"
+        },
+        {
+          "beschreibung": "Genau eine Buchung im Intervall gespeichert",
+          "ok": true,
+          "soll": "1",
+          "ist": "1"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:21:13.183Z",
+      "dauerMs": 160
+    },
+    {
+      "id": "LP-03",
+      "titel": "Aufräumen nach Last: alle Testbuchungen entfernt, keine Restdaten",
+      "risiko": "R5",
+      "status": "FEHLER",
+      "pruefungen": [],
+      "notizen": [
+        "206 Testbuchungen gelöscht (parallel)",
+        "Ausnahme: Error: state 2026-12 für matteo.deluca: HTTP 0 TypeError: fetch failed\n    at Client.stand (file:///C:/Users/Einrichtung-BYOD/OneDrive%20-%20Kt.%20SG%20BLD/M347/tempus/Softwaretest/Automatisiert/api-tests/lib.mjs:61:33)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at runNextTicks (node:internal/process/task_queues:69:3)\n    at process.processImmediate (node:internal/timers:453:9)\n    at async Promise.all (index 31)\n    at async file:///C:/Users/Einrichtung-BYOD/OneDrive%20-%20Kt.%20SG%20BLD/M347/tempus/Softwaretest/Automatisiert/api-tests/tempus-tests.mjs:748:18\n    at async Protokoll.fall (file:///C:/Users/Einrichtung-BYOD/OneDrive%20-%20Kt.%20SG%20BLD/M347/tempus/Softwaretest/Automatisiert/api-tests/lib.mjs:83:11)\n    at async suiteLast (file:///C:/Users/Einrichtung-BYOD/OneDrive%20-%20Kt.%20SG%20BLD/M347/tempus/Softwaretest/Automatisiert/api-tests/tempus-tests.mjs:745:3)\n    at async file:///C:/Users/Einrichtung-BYOD/OneDrive%20-%20Kt.%20SG%20BLD/M347/tempus/Softwaretest/Automatisiert/api-tests/tempus-tests.mjs:762:18"
+      ],
+      "start": "2026-12-19T19:21:13.343Z",
+      "dauerMs": 23264
+    }
+  ]
+}

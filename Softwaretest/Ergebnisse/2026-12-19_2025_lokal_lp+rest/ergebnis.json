@@ -1,0 +1,164 @@
+{
+  "info": {
+    "lauf": "AT202612191925-3188",
+    "umgebung": "lokal",
+    "baseUrl": "http://127.0.0.1:5184",
+    "start": "2026-12-19T19:25:16.677Z",
+    "node": "v22.19.0",
+    "sha256_tempus.js": "fe03e9264b4702ee",
+    "sha256_tempus.css": "e19ac689c8c28ca9",
+    "sha256_index.html": "5fa03a6817e0fbdb",
+    "server": "Kestrel",
+    "serverDatum": "Sat, 19 Dec 2026 19:25:15 GMT",
+    "quellstandLokal": "009b57c",
+    "arbeitsverzeichnisSauber": false,
+    "ende": "2026-12-19T19:25:24.097Z"
+  },
+  "faelle": [
+    {
+      "id": "LP-01",
+      "titel": "50 Personen melden sich gleichzeitig an und buchen je 5× parallel (Lesen/Schreiben/Kontrolle)",
+      "risiko": "R5",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Alle Anmeldungen erfolgreich",
+          "ok": true,
+          "soll": "50",
+          "ist": "50"
+        },
+        {
+          "beschreibung": "Anmeldung p95 ≤ 3000 ms",
+          "ok": true,
+          "soll": "≤ 3000",
+          "ist": "503"
+        },
+        {
+          "beschreibung": "Lesen p95 ≤ 1000 ms",
+          "ok": true,
+          "soll": "≤ 1000",
+          "ist": "121"
+        },
+        {
+          "beschreibung": "Schreiben p95 ≤ 1500 ms",
+          "ok": true,
+          "soll": "≤ 1500",
+          "ist": "166"
+        },
+        {
+          "beschreibung": "Auswertungen (HR-Liste, Projektbericht) p95 ≤ 3000 ms",
+          "ok": true,
+          "soll": "≤ 3000",
+          "ist": "210"
+        },
+        {
+          "beschreibung": "Keine Einzelanfrage über 5000 ms",
+          "ok": true,
+          "soll": "≤ 5000",
+          "ist": "521"
+        },
+        {
+          "beschreibung": "Fehler/Abbrüche (Status ≠ 2xx, Netzwerkfehler, fehlende Buchungen)",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Kein Datenverlust: alle bestätigten Buchungen gespeichert",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Gespeicherte Lastbuchungen gesamt",
+          "ok": true,
+          "soll": "250",
+          "ist": "250"
+        }
+      ],
+      "notizen": [
+        "Testtag 2026-12-18, Zeitfenster 00:00–01:15, Monat 2026-12",
+        "login: n=50, Median 427 ms, p95 503 ms, max 521 ms",
+        "lesen: n=500, Median 52 ms, p95 121 ms, max 161 ms",
+        "schreiben: n=250, Median 107 ms, p95 166 ms, max 185 ms",
+        "bericht: n=10, Median 153 ms, p95 210 ms, max 210 ms",
+        "Gesamtdauer Lastphase 1383 ms, 550 Anfragen/s"
+      ],
+      "start": "2026-12-19T19:25:17.074Z",
+      "dauerMs": 2355
+    },
+    {
+      "id": "LP-02",
+      "titel": "Zeitgleiche überlappende Buchungen derselben Person: höchstens eine bleibt bestehen",
+      "risiko": "R5",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Genau eine Anfrage erfolgreich",
+          "ok": true,
+          "soll": "1",
+          "ist": "1"
+        },
+        {
+          "beschreibung": "Übrige mit Meldung «überschneidet» abgewiesen",
+          "ok": true,
+          "soll": "9",
+          "ist": "9"
+        },
+        {
+          "beschreibung": "Genau eine Buchung im Intervall gespeichert",
+          "ok": true,
+          "soll": "1",
+          "ist": "1"
+        }
+      ],
+      "notizen": [],
+      "start": "2026-12-19T19:25:19.430Z",
+      "dauerMs": 39
+    },
+    {
+      "id": "LP-03",
+      "titel": "Aufräumen nach Last: alle Testbuchungen entfernt, keine Restdaten",
+      "risiko": "R5",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Verbleibende Testbuchungen",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        }
+      ],
+      "notizen": [
+        "251 Testbuchungen gelöscht (nacheinander, mit Wiederholung bei Netzwerkfehlern)"
+      ],
+      "start": "2026-12-19T19:25:19.469Z",
+      "dauerMs": 1570
+    },
+    {
+      "id": "RD-01",
+      "titel": "Restdatenkontrolle: 50 Konten ohne Testbuchungen früherer Läufe",
+      "risiko": "R1",
+      "status": "BESTANDEN",
+      "pruefungen": [
+        {
+          "beschreibung": "Alle Konten geprüft",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        },
+        {
+          "beschreibung": "Verbleibende Testbuchungen",
+          "ok": true,
+          "soll": "0",
+          "ist": "0"
+        }
+      ],
+      "notizen": [
+        "Monate 2026-11, 2026-12; gefunden 0, gelöscht 0"
+      ],
+      "start": "2026-12-19T19:25:21.039Z",
+      "dauerMs": 3057
+    }
+  ]
+}
