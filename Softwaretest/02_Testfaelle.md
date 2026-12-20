@@ -154,7 +154,7 @@ Gemeinsamer Ablauf: Rolle Mitarbeit; Basisbuchung freier Tag 08:00–10:00 gespe
 
 | ID | Ablauf | Soll |
 |---|---|---|
-| LP-01 | 50 Konten (T1: 43) melden sich **gleichzeitig** an. Danach 5 Runden; pro Runde führen alle gleichzeitig aus: Zeitkonto lesen → eigene Buchung im Fenster 00:00–01:15 eines vergangenen Tages speichern → Zeitkonto lesen und Buchung kontrollieren; parallel je ein Aufruf HR-Stundenliste und Projektbericht | Anmeldung p95 ≤ 3000 ms; Lesen p95 ≤ 1000 ms; Schreiben p95 ≤ 1500 ms; Auswertungen p95 ≤ 3000 ms; keine Anfrage > 5000 ms; 0 Fehler/Abbrüche; alle bestätigten Buchungen gespeichert (50 × 5 = 250) |
+| LP-01 | 50 Konten (T1: 43, Begründung im Testkonzept Kap. 7) melden sich **gleichzeitig** an. Danach 5 Runden; pro Runde führen alle gleichzeitig aus: Zeitkonto lesen → eigene Buchung im Fenster 00:00–01:15 eines vergangenen Tages speichern → Zeitkonto lesen und Buchung kontrollieren; parallel je ein Aufruf HR-Stundenliste und Projektbericht | Anmeldung p95 ≤ 3000 ms; Lesen p95 ≤ 1000 ms; Schreiben p95 ≤ 1500 ms; Auswertungen p95 ≤ 3000 ms; keine Anfrage > 5000 ms; 0 Fehler/Abbrüche; alle bestätigten Buchungen gespeichert (50 × 5 = 250) |
 | LP-02 | Dieselbe Person sendet 10 überlappende Buchungen 20:00–21:00 gleichzeitig | genau 1 × 204, 9 × 400 «überschneidet», genau 1 gespeicherte Buchung |
 | LP-03 | Alle Lastbuchungen parallel löschen | 0 Restbuchungen |
 | BT-LP-01 | wie LP-02 im Testsystem (18:00–19:00) | wie LP-02 |

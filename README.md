@@ -1,6 +1,6 @@
 # Tempus · Zeiterfassung
 
-> **Softwaretest (Abgabe M347/M450, Gruppe g08):** Testkonzept, Testfälle, Testskripte, Ergebnisse und Empfehlung liegen im Ordner [Softwaretest](Softwaretest/README.md).
+> **Softwaretest (Abgabe Gruppe g08):** Testkonzept, Testfälle, Testskripte, Ergebnisse und Empfehlung liegen im Ordner [Softwaretest](Softwaretest/README.md).
 
 C#-Anwendung für das gemeinsame Testprojekt M450/M306. Tempus umfasst Arbeitszeit und Stempeluhr, datierte Teilzeitpensen, Gleitzeitkonten und Abwesenheiten. Das Personalbüro kann Monatsauswertungen exportieren und einfache Lohnblätter in CHF erstellen. Die Oberfläche läuft im Browser auf dem eigenen Rechner. SQLite speichert die Daten lokal.
 
