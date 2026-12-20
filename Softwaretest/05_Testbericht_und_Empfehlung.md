@@ -1,10 +1,10 @@
 ﻿# Testbericht und Empfehlung zur Einführung
 
-Testobjekt: Tempus 1.1.0, Quellstand `009b57c` · Testzeitraum: 19.12.2026 · Grundlagen: `01_Testkonzept.md`, `02_Testfaelle.md`, `03_Testprotokoll.md`, `04_Fehlerberichte.md`.
+Testobjekt: Tempus 1.1.0, Quellstand `009b57c` · Testzeitraum: 19.–20.12.2026 · Version im Testsystem: Frontend per Hash identisch, Serverstand indirekt bestätigt (Testprotokoll Kap. 1) · Grundlagen: `01_Testkonzept.md`, `02_Testfaelle.md`, `03_Testprotokoll.md`, `04_Fehlerberichte.md`.
 
 ## 1. Kurzfassung
 
-Tempus erfüllt die Kernanforderungen der Zeiterfassung, der Monatsabrechnung und der Rollenrechte in den ausgeführten Tests weitgehend. Von 177 ausgeführten Testfällen (51 Unit, 57 API lokal, 50 API im Testsystem mit allen Rollen inkl. Restdatenkontrolle, 14 Browser im Testsystem, 5 manuell) sind 170 bestanden. Gefunden wurden ein Rechtefehler mit Schweregrad **hoch** (B-01: die HR-Person kann ihr eigenes Lohnblatt bearbeiten und wieder öffnen; lokal und im Testsystem nachgewiesen), ein Leistungsproblem des Testsystems bei gleichzeitiger Nutzung (B-03, **hoch**: bei 43 gleichzeitigen Anmeldungen p95 23 s und Abbrüche, aber kein Datenverlust) sowie ein unpräziser Meldungstext (B-02, **niedrig**). Drei weitere Punkte sind Hinweise ohne Fehlercharakter.
+Tempus erfüllt die Kernanforderungen der Zeiterfassung, der Monatsabrechnung und der Rollenrechte in den ausgeführten Tests weitgehend. Von 177 ausgeführten Testfällen (51 Unit, 57 API lokal, 50 API im Testsystem mit allen Rollen inkl. Restdatenkontrolle, 14 Browser im Testsystem, 5 manuell) sind 170 bestanden. Gefunden wurden ein Rechteproblem mit Schweregrad **hoch** (B-01: die HR-Person kann ihr eigenes Lohnblatt bearbeiten und wieder öffnen; lokal und im Testsystem nachgewiesen; die Vorgabe ist an dieser Stelle nicht eindeutig, das Vier-Augen-Risiko besteht aber), ein Leistungsproblem des Testsystems bei gleichzeitiger Nutzung (B-03, **hoch**: bei 43 gleichzeitigen Anmeldungen p95 23 s und Abbrüche, aber kein Datenverlust) sowie ein unpräziser Meldungstext (B-02, **niedrig**). Drei weitere Punkte sind Hinweise ohne Fehlercharakter.
 
 **Empfehlung: Einführung mit Auflagen.** Die Zeiterfassung kann eingeführt werden. Die Lohnblattfunktion darf erst produktiv genutzt werden, wenn B-01 korrigiert und nachgetestet ist oder organisatorisch geregelt ist, dass das Lohnblatt der HR-Person ausschliesslich durch die Administration bearbeitet wird. Vor der Einführung muss zudem die Leistung der Zielumgebung bei gleichzeitiger Nutzung verbessert und erneut gemessen werden (lokal ist sie mit Abstand ausreichend, im Testsystem nicht), und das Antwortzeit-Soll (A1) ist zu bestätigen.
 
@@ -23,9 +23,9 @@ Tempus erfüllt die Kernanforderungen der Zeiterfassung, der Monatsabrechnung un
 
 | Nr. | Schweregrad | Kurzbeschreibung | Auflage |
 |---|---|---|---|
-| B-01 | hoch | HR kann eigenes Lohnblatt speichern und wieder öffnen; Ursache: fehlende Prüfung `Manages(id)` in `SaveSlip`/`ReopenSlip` (`Personalbuero.cs`) | vor produktiver Nutzung der Lohnblätter korrigieren und RR-09 nachtesten, oder organisatorische Regel bis zur Korrektur |
+| B-01 | hoch | HR kann eigenes Lohnblatt speichern und wieder öffnen. Die Vorgabe ist nicht eindeutig (Spezifikationslücke), es entsteht aber ein Vier-Augen-Risiko bei Lohndaten; technisch fehlt die Prüfung `Manages(id)` in `SaveSlip`/`ReopenSlip` (`Personalbuero.cs`) | Regel mit der Auftraggeberschaft klären (A2); falls Vier-Augen-Prinzip gilt, vor produktiver Nutzung der Lohnblätter korrigieren und RR-09 nachtesten, bis dahin organisatorische Regel |
 | B-03 | hoch | Testsystem serialisiert gleichzeitige Anfragen, Abbrüche bei 43 gleichzeitigen Anmeldungen | Server/Proxy der Zielumgebung prüfen und verbessern, danach `-Suite lp,rest` erneut ausführen; A1 bestätigen |
-| B-02 | niedrig | Meldung bei Typfehler nennt das Feld nicht | bei nächster Version verbessern |
+| B-02 | niedrig | Bei Typfehlern liefert der Server im Produktionsbetrieb keinen Meldungstext (im Entwicklungsmodus nur einen allgemeinen) | bei nächster Version verbessern |
 | B-04, B-05, B-06 | Hinweis | Feldname in Längenmeldung, Tabelle auf Smartphone, Abmeldung nach Neustart | Verbesserungsvorschläge, keine Auflage |
 
 ## 4. Nicht oder nur teilweise getestet (Restrisiken)
@@ -44,7 +44,7 @@ Die Ausstiegskriterien aus Testkonzept Kapitel 8 sind **teilweise** erfüllt: Al
 
 **Einführung mit Auflagen**, in dieser Reihenfolge:
 
-1. B-01 korrigieren (Prüfung analog zu Monatsabschluss und Anträgen ergänzen) und mit `Testlauf-lokal.ps1` nachtesten (RR-09 muss bestehen, übrige Suite als Regression).
+1. Regel A2 klären und B-01 entsprechend korrigieren (Prüfung analog zu Monatsabschluss und Anträgen ergänzen) und mit `Testlauf-lokal.ps1` nachtesten (RR-09 muss bestehen, übrige Suite als Regression).
 2. Leistung der Zielumgebung verbessern (Serverressourcen, Proxy-Verbindungen und Zeitlimits) und mit `Testlauf-Testsystem.ps1 -Suite lp,rest` nachweisen, dass LP-01 besteht.
 3. Antwortzeit-Soll A1 und die Regel A2 (eigenes Lohnblatt der HR-Person nur durch Administration) mit der Auftraggeberschaft bestätigen; Testserver bei Bedarf anpassen (B-03).
 4. Vor dem Produktivstart Q04/Q05 (Paketstart und HTTPS-Freigabe) in der Zielumgebung kurz prüfen.

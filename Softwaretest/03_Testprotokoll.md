@@ -7,11 +7,11 @@ Dieses Protokoll fasst alle tatsächlich ausgeführten Testläufe zusammen. Die 
 | Angabe | Wert |
 |---|---|
 | Testobjekt | Tempus 1.1.0, Quellstand `009b57c` («Tempus 1.1: Zeiterfassung mit Projektleitung, Entwicklungsleitung und Personalbüro») |
-| Nachweis gleicher Stand im Testsystem | SHA-256 (gekürzt) der ausgelieferten Dateien identisch mit dem Repository: `tempus.js` fe03e9264b4702ee, `tempus.css` e19ac689c8c28ca9, `index.html` 5fa03a6817e0fbdb |
+| Versionsnachweis Testsystem | Frontend identisch: SHA-256 (gekürzt) der ausgelieferten Dateien gleich wie im Repository (`tempus.js` fe03e9264b4702ee, `tempus.css` e19ac689c8c28ca9, `index.html` 5fa03a6817e0fbdb). Der Serverstand ist von aussen nicht direkt prüfbar. Indiz für denselben Stand (Abgleich am 20.12.2026): Alle Prüfschritte der Suiten ze, fe, rr, si und ab haben in T1 und T2 dasselbe Ergebnis (bestanden bzw. nicht bestanden, inkl. Rechteentscheide). Zahlenwerte unterscheiden sich nur dort, wo im Testsystem andere Personen mit anderem Wochenplan verwendet werden (z. B. Teilzeitperson 288 statt 480 min Tagesplan). Die abweichende Meldung bei FE-12 ist durch den Betriebsmodus erklärt (siehe T2). |
 | T1 Testsystem | https://g08.ina3b.gbssg.ch (HTTPS, HTTP/2, Kestrel, Serverzeit MEZ). Browser-Skript und manuelle Tests über die bestehende Browsersitzung von Nora Keller (Mitarbeit); API-Suite mit `Testlauf-Testsystem.ps1`, Zugangsdaten vom Projektteam zur Laufzeit eingegeben |
-| T2 lokal | 127.0.0.1:5184, gebaut mit .NET SDK 10.0.403, Daten jeweils frische Kopie von `Demodaten/tempus.sqlite3` (50 Personen, 3 Projekte, 1896 Buchungen 01.10.–25.11.2026, keine Abwesenheiten, Abschlüsse oder Lohnblätter) |
+| T2 lokal | 127.0.0.1:5184, gebaut mit .NET SDK 10.0.403, Daten jeweils frische Kopie von `Demodaten/tempus.sqlite3` (50 Personen, 3 Projekte, 1896 Buchungen 01.10.–25.11.2026, keine Abwesenheiten, Abschlüsse oder Lohnblätter). **Betriebsmodus:** Die lokalen Läufe starteten mit `dotnet run` und damit über die lokale, nicht versionierte Datei `Tempus.Web/Properties/launchSettings.json` im Modus `Development`. Das Testsystem und die ausgelieferte Windows-Version laufen im Modus `Production`. Am 20.12.2026 wurde nachgeprüft, dass sich das nur bei nicht lesbaren Eingaben auswirkt (FE-12, siehe B-02). Wer das Repository frisch klont, hat diese Datei nicht und testet lokal im Modus `Production`; FE-12 bleibt dabei «nicht bestanden». |
 | Werkzeuge | xUnit 2.9.3 (.NET 10), Node.js 22.19.0 (ohne Zusatzpakete), Google Chrome (Windows 11), eingebetteter Chromium-Browser mit Geräteemulation |
-| Testdatum | 19.12.2026 |
+| Testdatum | 19.12.2026, Nachstellung FE-12 im Modus `Production` am 20.12.2026 |
 
 ## 2. Übersicht der Testläufe
 
@@ -140,9 +140,9 @@ Siehe [ergebnis.md](Ergebnisse/2026-12-19_1920_manuell/ergebnis.md) und Bildschi
 |---|---|---|---|
 | MT-01 | Homeoffice (Testsystem): erfassen, ändern, löschen über Oberfläche | BESTANDEN | Saldo −126:20 → −122:20 → zurück, Änderungsprotokoll vollständig |
 | MT-02 | Fehleingaben in der Oberfläche (Testsystem) | BESTANDEN | Meldungen im Dialog, gespeicherte Daten unverändert |
-| MT-03 | Statusanzeigen und Monatsauswertung (Testsystem) | BESTANDEN | Status, Vortrag, Soll, Saldo, CSV-/Druck-Schaltflächen vorhanden (Inhalt der Exporte nicht geprüft) |
+| MT-03 | Statusanzeigen und Monatsauswertung (Testsystem) | BESTANDEN | Status, Vortrag, Soll, Saldo, CSV-/Druck-Schaltflächen vorhanden (Inhalt der Exporte nicht geprüft). Nachweislücke: Beobachtung schriftlich festgehalten, kein Bildschirmfoto abgelegt |
 | MT-04 | Unterwegs: Smartphone-Ansicht 375 × 812, Stempeluhr (lokal) | BESTANDEN mit Hinweis | Stempeluhr funktioniert; Tabelle angeschnitten → B-05 |
-| MT-05 / ZE-07 | Neustart: Daten bleiben erhalten (lokal) | BESTANDEN | Hash vor/nach Neustart 5e55d2c4137f3a78; Sitzungen danach abgemeldet → B-06 |
+| MT-05 / ZE-07 | Neustart: Daten bleiben erhalten (lokal) | BESTANDEN | Hash vor/nach Neustart 5e55d2c4137f3a78; Sitzungen danach abgemeldet → B-06. Nachweislücke: Abgelegt ist nur der Stand vor dem Neustart (`persistenz-vorher.json`); das Vergleichsergebnis nach dem Neustart wurde nur in der Konsole angezeigt. Wiederholbar mit `persistenz-snapshot.mjs vergleichen` (README Abschnitt 4) |
 
 ## 8. Nicht ausgeführt
 

@@ -1,11 +1,11 @@
 ﻿# Fehlerberichte und Befunde
 
-Version aller Befunde: Tempus 1.1.0, Quellstand `009b57c` (Testsystem per Datei-Hash bestätigt). Schweregrad gemäss Testkonzept Kapitel 8. Status: *offen* = mit Reproduktionsschritten dokumentiert und zur Weitergabe an das Entwicklungsteam bereit, noch keine Korrektur bereitgestellt.
+Version aller Befunde: Tempus 1.1.0, Quellstand `009b57c`. Im Testsystem ist per Datei-Hash nur das ausgelieferte Frontend (`tempus.js`, `tempus.css`, `index.html`) als identisch belegt; der Serverstand ist von aussen nicht direkt prüfbar (siehe Testprotokoll Kap. 1). Schweregrad gemäss Testkonzept Kapitel 8. Status: *offen* = mit Reproduktionsschritten dokumentiert und zur Weitergabe an das Entwicklungsteam bereit, noch keine Korrektur bereitgestellt.
 
 | ID | Titel | Risiko | Schweregrad | Status | Nachweis |
 |---|---|---|---|---|---|
-| B-01 | HR kann das eigene Lohnblatt erstellen, ändern und wieder öffnen | R3 / R2 | **hoch** | offen | RR-09 (T2-Lauf 2026-12-19_1926, im Testsystem bestätigt: Lauf 2026-12-19_2021) |
-| B-02 | Typfehler in Zahlenfeldern liefern nur «Eingabe konnte nicht gelesen werden.» (Testsystem: gar keine Meldung) | R4 | niedrig | offen | FE-12 (T2 und T1) |
+| B-01 | HR kann das eigene Lohnblatt erstellen, ändern und wieder öffnen (Spezifikationslücke mit Vier-Augen-Risiko) | R3 / R2 | **hoch** | offen, fachliche Klärung (A2) nötig | RR-09 (T2-Lauf 2026-12-19_1926, im Testsystem bestätigt: Lauf 2026-12-19_2021) |
+| B-02 | Typfehler in Zahlenfeldern: im Produktionsbetrieb kein Meldungstext vom Server | R4 | niedrig | offen | FE-12 (T2 und T1), Nachstellung im Produktionsmodus |
 | B-03 | Testsystem verarbeitet gleichzeitige Anfragen nacheinander; bei 43 gleichzeitigen Personen Anmeldung p95 23 s und 19 Abbrüche | R5 | **hoch** | offen | BT-LP-02, LP-01 (T1-Lauf 2026-12-19_2021) |
 | B-04 | Längenfehler der Notiz nennt das Feld nicht | R4 | niedrig (Hinweis) | offen | FE-10, BT-FE-06 |
 | B-05 | Tabelle «Letzte Buchungen» in der Smartphone-Ansicht abgeschnitten | R6 | niedrig (Hinweis) | offen | MT-04 |
@@ -16,7 +16,10 @@ Version aller Befunde: Tempus 1.1.0, Quellstand `009b57c` (Testsystem per Datei-
 ## B-01 · HR kann das eigene Lohnblatt erstellen, ändern und wieder öffnen
 
 - **Schweregrad:** hoch (Umgehung des Vier-Augen-Prinzips bei Lohndaten; betrifft die HR-Konten, im Testsystem 2 Personen). Am Tag der Feststellung (19.12.2026) als erster Befund dokumentiert, damit er dem Entwicklungsteam sofort weitergegeben werden kann.
-- **Anforderung:** Pflichtenheft «Wer darf welche Daten bearbeiten?»: Die Administration nutzt alle HR-Funktionen «einschliesslich der Bearbeitung eigener HR-Vorgänge»; F10: «Für eigene HR-Anträge entscheidet die Administration». Die Anwendung setzt dies für Anträge und Monatsabschluss um (403), aber nicht für das Lohnblatt. Annahme A2 im Testkonzept.
+- **Anforderung und Einordnung:** Die Unterlagen sind an dieser Stelle nicht eindeutig. Beide Lesarten:
+  - *Gegen den Befund:* Pflichtenheft, Rolle Personalbüro: «Personenjournale einsehen, **fremde** Anträge entscheiden und **fremde** Zeitmonate verwalten. Stundenlisten und Lohnblätter bearbeiten und ausgeben.» Bei den Lohnblättern fehlt das Wort «fremde»; wörtlich gelesen darf HR also auch das eigene Lohnblatt bearbeiten. Auch F19 («HR oder Administration wählt Person und Monat») schliesst die eigene Person nicht aus.
+  - *Für den Befund:* Pflichtenheft, Rolle Administration: «Alle Projektberichte und HR-Funktionen nutzen, einschliesslich der Bearbeitung **eigener HR-Vorgänge**.» Diese Zuständigkeit ergibt nur Sinn, wenn HR eigene Vorgänge nicht selbst bearbeitet. F10: «Für eigene HR-Anträge entscheidet die Administration.» Bedienungsanleitung `Verteilung/LIESMICH.md`: «Nur HR und Administration haben Zugriff auf fremde Journale, Abwesenheiten und Lohnblätter.» Die Anwendung selbst sperrt eigene Anträge und den eigenen Monatsabschluss (403), das Lohnblatt aber nicht.
+  - *Einordnung des Testteams:* Spezifikationslücke mit Vier-Augen-Risiko. Weil eine HR-Person damit ihren eigenen Lohn ohne zweite Person festlegen kann (Lohndaten, R2/R3), wird der Befund trotz der unklaren Vorgabe als **hoch** eingestuft. Ob es sich um einen Programmfehler oder um eine bewusste Regel handelt, muss die Auftraggeberschaft entscheiden (Annahme A2 im Testkonzept). Bis dahin gilt die Auflage aus der Empfehlung.
 - **Umgebung:** T2, Daten aus `Demodaten/tempus.sqlite3`, Konto `hr` (Elena Rossi, Rolle HR, ID 5). Im Testsystem am 19.12.2026 mit `Testlauf-Testsystem.ps1` (Lauf AT202612191918-c967, HR-Konto gemäss `konfiguration.testsystem.json`) bestätigt: gleiche Antworten 400 «Lohnmodell unbekannt.» bzw. 400 «Kein definitives Lohnblatt vorhanden.» statt 403, d. h. die Rechteprüfung wird auch dort passiert. Der gültige Entwurf (Schritt 2 mit Wert 204) wurde im Testsystem bewusst nicht ausgeführt, um keine Lohndaten anzulegen.
 - **Reproduktion:**
   1. Als `hr` anmelden.
@@ -30,11 +33,11 @@ Version aller Befunde: Tempus 1.1.0, Quellstand `009b57c` (Testsystem per Datei-
 
 ## B-02 · Typfehler in Zahlenfeldern liefern nur «Eingabe konnte nicht gelesen werden.»
 
-- **Schweregrad:** niedrig. Die Oberfläche verhindert Text in Zahlenfeldern (`type=number`), betroffen sind andere Clients oder manipulierte Anfragen.
+- **Schweregrad:** niedrig. Die Oberfläche verhindert Text in Zahlenfeldern (`type=number`), betroffen sind andere Clients oder manipulierte Anfragen. Im Produktionsbetrieb liefert der Server dann gar keinen Meldungstext; eine Oberfläche könnte höchstens «Anfrage fehlgeschlagen.» anzeigen, was den Anlass nicht nennt.
 - **Reproduktion:** Als Mitarbeit `POST /api/entries` mit `{"day":"<Tag>","from":"13:00","to":"14:00","pause":"zehn","projectId":1,"note":""}`.
 - **Soll (Q03):** Meldung bezeichnet den Anlass, z. B. «Pause bitte als ganze Zahl in Minuten eingeben.»
-- **Ist:** T2: 400 «Eingabe konnte nicht gelesen werden.». T1 (Testsystem, Lauf AT202612191918-c967): 400 ohne Meldungstext. In beiden Fällen keine Datenänderung (Vorher/Nachher identisch, korrekt).
-- **Ursache:** `Program.cs`, Ausnahmebehandlung für `BadHttpRequestException` liefert einen allgemeinen Text.
+- **Ist:** T2 im Entwicklungsmodus (wie bei allen lokalen Läufen, siehe Testprotokoll Kap. 1): 400 «Eingabe konnte nicht gelesen werden.». T1 (Testsystem, Lauf AT202612191918-c967): 400 ohne Meldungstext. Nachstellung am 20.12.2026: T2 mit `ASPNETCORE_ENVIRONMENT=Production` (frische Kopie der Demodaten, Konto `nora`) liefert ebenfalls 400 ohne Meldungstext. Der Unterschied kommt also vom Betriebsmodus, nicht von einem anderen Serverstand. In allen Fällen keine Datenänderung (Vorher/Nachher identisch, korrekt).
+- **Ursache:** Nicht lesbare JSON-Eingaben lösen nur im Entwicklungsmodus eine `BadHttpRequestException` aus (ASP.NET Core, Standardwert von `ThrowOnBadRequest`); `Program.cs` fängt sie dann ab und liefert den allgemeinen Text. Im Produktionsmodus beantwortet das Framework die Anfrage direkt mit 400 ohne Inhalt, die Ausnahmebehandlung von Tempus greift nicht. Die Oberfläche zeigt in diesem Fall nur ihren allgemeinen Ersatztext «Anfrage fehlgeschlagen.» (`tempus.js`, Zeile 81).
 
 ## B-03 · Testsystem verarbeitet gleichzeitige Anfragen nacheinander
 
